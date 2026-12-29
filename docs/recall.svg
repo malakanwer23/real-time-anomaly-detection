@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="344" viewBox="0 0 820 344"><title>Recall by fault type on 341 anomalous readings</title><rect width="820" height="344" fill="#101923"/><g fill="#eef5fb" font-family="Arial,sans-serif" font-size="24">
+<circle cx="34" cy="35" r="8" fill="#53d5c2"/><text x="54" y="43">Isolation Forest</text>
+<text x="26" y="112">Contextual</text>
+<rect x="190" y="80" width="489" height="16" fill="#293643"/><rect x="190" y="80" width="488.99999999999994" height="16" fill="#53d5c2"/><text x="790" y="96" text-anchor="end" fill="#53d5c2">100%</text>
+<text x="26" y="202">Point</text>
+<rect x="190" y="170" width="489" height="16" fill="#293643"/><rect x="190" y="170" width="296.334" height="16" fill="#53d5c2"/><text x="790" y="186" text-anchor="end" fill="#53d5c2">60.6%</text>
+<text x="26" y="292">Collective</text>
+<rect x="190" y="260" width="489" height="16" fill="#293643"/><rect x="190" y="260" width="132.519" height="16" fill="#53d5c2"/><text x="790" y="276" text-anchor="end" fill="#53d5c2">27.1%</text>
+<circle cx="384" cy="35" r="8" fill="#ffba78"/><text x="404" y="43">Local Outlier Factor</text>
+<rect x="190" y="110" width="489" height="16" fill="#293643"/><rect x="190" y="110" width="230.808" height="16" fill="#ffba78"/><text x="790" y="126" text-anchor="end" fill="#ffba78">47.2%</text>
+<rect x="190" y="200" width="489" height="16" fill="#293643"/><rect x="190" y="200" width="429.831" height="16" fill="#ffba78"/><text x="790" y="216" text-anchor="end" fill="#ffba78">87.9%</text>
+<rect x="190" y="290" width="489" height="16" fill="#293643"/><rect x="190" y="290" width="125.184" height="16" fill="#ffba78"/><text x="790" y="306" text-anchor="end" fill="#ffba78">25.6%</text>
+</g></svg>

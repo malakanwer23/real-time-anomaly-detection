@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: .
+    image: anomaly-monitoring
+    # One process only: the simulator lives in the API process's memory.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ACTIVE_MODEL: ${ACTIVE_MODEL:-isolation_forest}
+      STREAM_SENSOR_COUNT: ${STREAM_SENSOR_COUNT:-4}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - monitoring-data:/srv/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  dashboard:
+    image: anomaly-monitoring
+    command: streamlit run dashboard/streamlit_app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    environment:
+      API_BASE_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  monitoring-data:

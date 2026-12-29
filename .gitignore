@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local configuration
+.env
+.streamlit/secrets.toml
+
+# Rebuilt by `python -m scripts.bootstrap`
+ml/artifacts/
+
+# Local database and other generated data
+var/
+data/generated/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
